@@ -13,12 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Set node
-        uses: actions/setup-node@v3
+      - name: Set pnpm
+        uses: pnpm/action-setup@v4
         with:
-          node-version: lts/*
+          version: 11.21.0
 
-      - run: npx pnpm i
+      - name: Set node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
 
       - name: Update sponsors
         run: npm run build
