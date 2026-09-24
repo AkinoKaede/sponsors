@@ -35,6 +35,12 @@ export default defineConfig({
 
   sponsorsAutoMerge: true,
 
+  // Patreon can return a deleted or anonymous member without either display
+  // name or login. SponsorKit needs one of them when rendering the badge.
+  onSponsorsFetched: sponsors => sponsors.filter(({ sponsor }) =>
+    Boolean(sponsor.name || sponsor.login),
+  ),
+
   renders: [
     {
       name: 'sponsors',
